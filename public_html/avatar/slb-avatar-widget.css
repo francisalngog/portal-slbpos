@@ -1,5 +1,5 @@
 /* SLBPOS Interactive 3D Emoji Widget — In-Page & Survey-Synced Styles (v4) */
-.slb3d-dock-ready {
+#mood-avatar-ring, .slb3d-dock-ready { border: 0 !important; background: transparent !important; box-shadow: none !important; overflow: visible !important; border-radius: 0 !important;
   position: relative !important;
   overflow: visible !important;
   transition: transform 0.25s ease, box-shadow 0.3s ease !important;
@@ -19,7 +19,7 @@
   top: 0;
   width: 168px;
   height: 168px;
-  z-index: 20;
+  z-index: 260; transform-origin: center center;
   pointer-events: none;
   will-change: transform;
   user-select: none;
@@ -131,7 +131,7 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
-  z-index: 5;
+  display: block !important; pointer-events: none !important; z-index: 5; max-width: 220px; white-space: normal; text-align: center; line-height: 1.3; font-size: 12px; font-weight: 600; background: rgba(15, 23, 42, 0.92); color: #fff; padding: 7px 12px; border-radius: 14px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
 }
 .slb3d-speech.show {
   opacity: 1;
@@ -241,7 +241,7 @@
   font-weight: 800;
   color: #0f172a;
 }
-.slb3d-preview-slot {
+.slb3d-turn-bar { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; } .slb3d-turn-bar button { border: 1px solid #cbd5e1; background: #ffffff; color: #334155; font: 700 10.5px/1 'Inter', system-ui, sans-serif; padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: all 0.14s ease; } .slb3d-turn-bar button:hover { background: #f1f5f9; border-color: #94a3b8; } .slb3d-turn-bar button.active { background: #0f172a; border-color: #0f172a; color: #ffffff; } .slb3d-turn-bar input[type="range"] { width: 100%; accent-color: #0f172a; cursor: pointer; } .slb3d-preview-slot {
   position: relative;
   height: 142px;
   background: radial-gradient(circle at 50% 45%, #1e293b 0%, #0f172a 100%);
