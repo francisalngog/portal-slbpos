@@ -1,31 +1,16 @@
-/* SLBPOS Interactive 3D Emoji Widget — In-Page & Survey-Synced Styles (v3) */
+/* SLBPOS Interactive 3D Emoji Widget — In-Page & Survey-Synced Styles (v4) */
 .slb3d-dock-ready {
   position: relative !important;
   overflow: visible !important;
   transition: transform 0.25s ease, box-shadow 0.3s ease !important;
 }
-.slb3d-dock-ready > * {
+.slb3d-dock-ready > *:not(.slb3d-floater) {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
 }
 .slb3d-dock-away {
   cursor: pointer !important;
-}
-.slb3d-dock-away::after {
-  content: "Recall";
-  position: absolute;
-  inset: 6px;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font: 700 10px/1 'Inter', system-ui, sans-serif;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #475569;
-  background: radial-gradient(circle at 35% 30%, #ffffff, #f1f5f9);
-  opacity: 0.9;
 }
 
 .slb3d-floater {
@@ -40,11 +25,37 @@
   user-select: none;
   transition: opacity 0.22s ease;
 }
+.slb3d-floater.is-embedded {
+  position: relative !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+  z-index: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: 1 !important;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+}
 .slb3d-floater.is-roaming {
   z-index: 35;
 }
 .slb3d-floater.is-customizing {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
   z-index: 9965 !important;
+  transform: none !important;
+  opacity: 1 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .slb3d-floater.slb3d-hidden {
   opacity: 0 !important;
@@ -57,6 +68,14 @@
   background: transparent !important;
   pointer-events: none;
   display: block;
+}
+.slb3d-floater.is-embedded iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent !important;
+  display: block;
+  pointer-events: none;
 }
 
 .slb3d-roam-shadow {
@@ -74,6 +93,9 @@
 }
 .slb3d-floater.is-roaming .slb3d-roam-shadow {
   opacity: 1;
+}
+.slb3d-floater.is-embedded .slb3d-roam-shadow {
+  display: none !important;
 }
 
 .slb3d-hit {
@@ -151,8 +173,9 @@
   pointer-events: auto;
   transform: translateX(-50%) translateY(0);
 }
-.slb3d-floater.is-customizing .slb3d-hud {
-  display: none;
+.slb3d-floater.is-customizing .slb3d-hud,
+.slb3d-floater.is-embedded .slb3d-hud {
+  display: none !important;
 }
 .slb3d-hud button {
   appearance: none;
@@ -219,12 +242,15 @@
   color: #0f172a;
 }
 .slb3d-preview-slot {
+  position: relative;
   height: 142px;
   background: radial-gradient(circle at 50% 45%, #1e293b 0%, #0f172a 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  border-radius: 16px;
+  overflow: hidden;
 }
 .slb3d-close-btn {
   border: 0;
@@ -344,19 +370,9 @@
 .slb3d-done-btn:hover { background: #1e293b; }
 
 /* Hide legacy 2D emoji inside the dock */
-#mood-avatar-ring > *:not(iframe),
-[data-slb-avatar] > *:not(iframe) {
+#mood-avatar-ring > *:not(iframe):not(.slb3d-floater),
+[data-slb-avatar] > *:not(iframe):not(.slb3d-floater) {
   display: none !important;
-}
-
-/* Subtler, calmer 3D presence */
-.slb3d-floater {
-  width: 128px;
-  height: 128px;
-  opacity: 0.94;
-}
-.slb3d-speech {
-  display: none; /* removes noisy "Back at my post!" bubble */
 }
 
 /* Keep HUD visible when focused or clicked */
