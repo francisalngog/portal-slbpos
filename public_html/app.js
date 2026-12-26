@@ -688,7 +688,7 @@ async function startPortalBroadcasts(user, role = "user") {
 
   function resolveAudienceEmails(b) {
     const activeEmails = directoryUsers.map(u => u.email);
-    const mode = b.audienceMode || (b.sendToAll === false ? "specific" : "all");
+    const mode = String(b.audienceMode || (b.sendToAll === false ? "specific" : "all")).trim().toLowerCase();
     let pool = [];
 
     if (mode === "specific") {
@@ -707,13 +707,13 @@ async function startPortalBroadcasts(user, role = "user") {
   }
 
   function isTargetedToMe(b) {
-    if (b.status !== "active") return false;
-    const excluded = new Set((b.excludedUsers || []).map(x => x.toLowerCase()));
-    if (excluded.has(email)) return false;
+    const st = String(b.status || "active").toLowerCase(); if (st !== "active") return false;
+    const excluded = new Set((b.excludedUsers || []).map(x => String(x || "").trim().toLowerCase()));
+    const myEmail = String(email || "").trim().toLowerCase(); if (excluded.has(myEmail)) return false;
 
-    const mode = b.audienceMode || (b.sendToAll === false ? "specific" : "all");
-    if (mode === "specific") return (b.includedUsers || []).map(x => x.toLowerCase()).includes(email);
-    if (mode === "roles") return (b.targetRoles || []).map(r => r.toLowerCase()).includes(normalizedRole);
+    const mode = String(b.audienceMode || (b.sendToAll === false ? "specific" : "all")).trim().toLowerCase();
+    if (mode === "specific") return (b.includedUsers || []).map(x => String(x || "").trim().toLowerCase()).includes(myEmail);
+    if (mode === "roles") return (b.targetRoles || []).map(r => String(r || "").trim().toLowerCase()).includes(String(normalizedRole || "user").trim().toLowerCase());
     return true;
   }
 
@@ -732,7 +732,7 @@ async function startPortalBroadcasts(user, role = "user") {
   }
 
   function isCurrentlyActive(b) {
-    if (b.status !== "active") return false;
+    if (String(b.status || "active").toLowerCase() !== "active") return false;
     const isAcked = isAckedState(userStates.get(b.id));
     if (b.type === "ememo" && !isAcked) return true;
     if (!b.expiresAt) return true;
@@ -1921,10 +1921,10 @@ function applyMoodAvatar(score) {
   }
 
   // Real-time Firestore listeners
-  const unsubBc = onSnapshot(query(collection(db, "broadcasts"), orderBy("createdAt", "desc")), snap => {
-    allBroadcasts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  const unsubBc = onSnapshot(collection(db, "broadcasts"), snap => {
+    allBroadcasts = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.toMillis ? b.createdAt.toMillis() : (new Date(b.createdAt || 0).getTime() || 0)) - (a.createdAt?.toMillis ? a.createdAt.toMillis() : (new Date(a.createdAt || 0).getTime() || 0)));
     evaluateSurfaces();
-  });
+  }, err => console.error("[broadcasts]", err));
 
   const unsubSt = onSnapshot(query(collection(db, "broadcastStates"), where("email", "==", email)), snap => {
     snap.forEach(d => {
@@ -1935,7 +1935,7 @@ function applyMoodAvatar(score) {
       userStates.set(data.broadcastId, data);
     });
     evaluateSurfaces();
-  });
+  }, err => console.error("[broadcastStates]", err));
 
   stopBroadcastListeners = () => { unsubBc(); unsubSt(); };
 }
