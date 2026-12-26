@@ -21,7 +21,7 @@
     var link = document.createElement("link");
     link.id = "slb3d-widget-css";
     link.rel = "stylesheet";
-    link.href = baseDir + "slb-avatar-widget.css?v=5";
+    link.href = baseDir + "slb-avatar-widget.css?v=6";
     document.head.appendChild(link);
   }
 
@@ -75,7 +75,7 @@
         '<button type="button" id="slb3d-dock-btn">Dock</button>' +
         '<button type="button" id="slb3d-style-btn">Style</button>' +
       '</div>';
-    floater.style.position = "fixed"; floater.style.zIndex = "10020"; document.body.appendChild(floater);
+    floater.style.position = "fixed"; document.body.appendChild(floater);
 
     var iframe = floater.querySelector("#slb3d-iframe");
     iframe.src = baseDir + "avatar-engine.html?transparent=1&v=5";
@@ -186,7 +186,7 @@ function post(msg, force) {
       syncUserNameFromPage();
     }
 
-    var mode = floater.classList.contains("is-embedded") ? "docked" : (look.roam ? "roaming" : "docked");
+    var mode = "docked";
     var isCustomizing = false;
     var curX = 120, curY = 120;
     var targetX = curX, targetY = curY;
@@ -271,8 +271,8 @@ function post(msg, force) {
       var authView = document.getElementById("auth-view");
       var portalView = document.getElementById("portal-view");
       if (authView && portalView) {
-        var onLogin = !authView.classList.contains("hidden") && portalView.classList.contains("hidden");
-        floater.classList.toggle("slb3d-hidden", onLogin);
+        var onLogin = !authView.classList.contains("hidden") && portalView.classList.contains("hidden"); var dashSec = document.getElementById("dashboard-section"); var pluginCont = document.getElementById("plugin-container"); var onTool = (pluginCont && !pluginCont.classList.contains("hidden")) || (dashSec && dashSec.classList.contains("hidden")); var moodOpen = !!document.querySelector("#mood-survey-modal:not(.hidden)"); var bcOpen = !!document.querySelector("#infographic-viewer-modal:not(.hidden), #broadcast-modal:not(.hidden)"); var dockEl = getDockEl(); var noDock = !dockEl || dockEl.getBoundingClientRect().width === 0; var hideIt = onLogin || onTool || (noDock && !isCustomizing && !moodOpen && !bcOpen);
+        floater.classList.toggle("slb3d-hidden", hideIt);
       }
     }
 
@@ -281,7 +281,7 @@ function post(msg, force) {
       checkPortalVisibility();
 
       var dock = getDockEl();
-      var scale = 1.0;
+      var scale = 1.0; var moodModalOpen = !!document.querySelector("#mood-survey-modal:not(.hidden)"); var broadcastModalOpen = !!document.querySelector("#infographic-viewer-modal:not(.hidden), #broadcast-modal:not(.hidden)"); floater.classList.toggle("is-customizing", isCustomizing); floater.classList.toggle("is-modal-companion", !isCustomizing && (moodModalOpen || broadcastModalOpen));
 
       if (isCustomizing) {
         var slot = document.getElementById("slb3d-preview-slot");
@@ -290,7 +290,7 @@ function post(msg, force) {
           if (sr.width > 0) {
             targetX = sr.left + sr.width / 2 - STAGE_SIZE / 2;
             targetY = sr.top + sr.height / 2 - STAGE_SIZE / 2 + 4;
-            scale = 0.86;
+            scale = Math.min(1.38, Math.max(1.05, Math.min(sr.width, sr.height) / 168));
           }
         }
       } else if (!dragging && document.querySelector("#mood-survey-modal:not(.hidden)")) { var md = document.querySelector("#mood-survey-modal .bc-dialog"); if (md) { var mr = md.getBoundingClientRect(); if (mr.width > 0) { var mx = mr.right + 12; if (mx + STAGE_SIZE > window.innerWidth - 12) mx = mr.left - STAGE_SIZE - 12; targetX = Math.max(12, Math.min(window.innerWidth - STAGE_SIZE - 12, mx)); targetY = Math.max(12, Math.min(window.innerHeight - STAGE_SIZE - 12, mr.top + 24)); scale = 0.88; } } } else if (!dragging && document.querySelector("#infographic-viewer-modal:not(.hidden)")) { var ic = document.getElementById("infographic-card-shell"); if (ic) { var ir2 = ic.getBoundingClientRect(); if (ir2.width > 0) { var ix = ir2.right + 12; if (ix + STAGE_SIZE > window.innerWidth - 12) ix = ir2.left - STAGE_SIZE - 12; targetX = Math.max(12, Math.min(window.innerWidth - STAGE_SIZE - 12, ix)); targetY = Math.max(12, Math.min(window.innerHeight - STAGE_SIZE - 12, ir2.top + 24)); scale = 0.88; } } } else if (mode === "docked" && dock && !dragging) {
@@ -298,7 +298,7 @@ function post(msg, force) {
         if (r.width > 0) {
           targetX = r.left + r.width / 2 - STAGE_SIZE / 2;
           targetY = r.top + r.height / 2 - STAGE_SIZE / 2 - 4;
-          scale = Math.max(0.70, Math.min(1.02, (dock.offsetWidth || 92) / 116));
+          scale = Math.max(0.75, Math.min(0.92, (dock.offsetWidth || 92) / 116));
         }
       }
 
