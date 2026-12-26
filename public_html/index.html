@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLBPOS Portal — Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=10" />
+</head>
+<body>
+  <!-- AUTHENTICATION VIEW -->
+  <main id="auth-view">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <img
+            src="./logo.png"
+            alt="Schubert Leads and BPO Services, Inc."
+            class="auth-logo-img"
+            width="220"
+            height="86"
+          />
+          <h1>SLBPOS Portal</h1>
+          <p>Sign in to access your internal tools and workspace</p>
+        </div>
+
+        <div class="sso-group">
+          <button type="button" id="google-btn" class="btn-sso">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+              <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z" transform="translate(0 -1.2)"/>
+              <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.9C3.5 20.2 7.4 23 12 23z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <button type="button" id="microsoft-btn" class="btn-sso">
+            <svg viewBox="0 0 23 23" width="17" height="17">
+              <path fill="#f35325" d="M1 1h10v10H1z"/>
+              <path fill="#81bc06" d="M12 1h10v10H12z"/>
+              <path fill="#05a6f0" d="M1 12h10v10H1z"/>
+              <path fill="#ffba08" d="M12 12h10v10H12z"/>
+            </svg>
+            <span>Continue with Microsoft</span>
+          </button>
+        </div>
+
+        <div class="divider"><span>or sign in with email</span></div>
+
+        <form id="email-form">
+          <div class="field">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" placeholder="name@slbpos.com" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn-primary">Sign In to Workspace</button>
+        </form>
+
+        <div id="auth-error" class="error-msg"></div>
+        <div class="auth-footer">
+          Authorized personnel only &bull; <a href="./privacy.html" target="_blank">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- PORTAL WORKSPACE VIEW -->
+  <div id="portal-view" class="hidden">
+    <!-- PERSISTENT TOP HEADER STACK (Unacknowledged E.Memos & Due-Date Alerts) -->
+    <div id="persistent-header-stack" class="persistent-stack"></div>
+    <header class="topbar">
+      <div class="nav-left">
+        <div class="brand-lockup" id="home-brand" title="Back to Dashboard">
+          <img
+            src="./logo.png"
+            alt="SLBPOS Logo"
+            class="nav-logo-img"
+            height="34"
+          />
+          <span class="brand-title">SLBPOS Portal</span>
+        </div>
+
+        <button id="back-btn" class="btn-back hidden">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+          <span>Back to Apps</span>
+        </button>
+        <span id="active-tool-crumb" class="tool-crumb hidden"></span>
+      </div>
+
+      <div class="nav-center" id="search-wrapper">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="tool-search" placeholder="Search apps, tools, resources..." autocomplete="off" />
+          <kbd class="shortcut-hint">⌘K</kbd>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <div class="session-pill" title="Auto-logout after 1 hour of inactivity">
+          <span class="status-dot"></span>
+          <span>Active</span>
+        </div>
+
+        <div class="user-chip">
+          <div class="user-meta">
+            <span id="user-name" class="user-name">User</span>
+            <span id="user-role" class="user-role">User</span>
+          </div>
+          <div id="user-avatar" class="user-avatar">U</div>
+        </div>
+        <!-- LOWKEY LEADER ACTION ICONS (Hidden for regular agents) -->
+        <div id="broadcast-toolbar" class="header-icon-actions hidden">
+          <button type="button" id="open-broadcast-modal-btn" class="btn-header-icon" title="Create Broadcast">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m3 11 18-5v12L3 13v-2z"></path>
+              <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+            </svg>
+          </button>
+          <button type="button" id="open-manage-hub-btn" class="btn-header-icon" title="Broadcast, Compliance &amp; Mood Analytics Hub">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </button>
+        </div>
+<!-- NOTIFICATION BELL & TRAY -->
+        <div class="notif-bell-wrap">
+          <button type="button" id="notif-bell-btn" class="btn-notif-bell" title="Broadcasts & Notifications">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span id="notif-bell-badge" class="notif-badge hidden">0</span>
+          </button>
+          <div id="notif-tray-dropdown" class="notif-tray hidden">
+            <div class="notif-tray-head">
+              <strong>Broadcast Inbox</strong>
+              <span>Active announcements, tags &amp; reminders</span>
+            </div>
+            <div id="notif-tray-list" class="notif-tray-list"></div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn-logout" title="Sign out">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD HOME -->
+    <section id="dashboard-section" class="dashboard-wrap">
+      <!-- "YOU SAID, WE DID" MOOD SURVEY MICRO-FEED (Auto-hides if empty) -->
+      <div id="mood-yswd-banner" class="yswd-banner hidden">
+        <span class="yswd-pill">You Said, We Did</span>
+        <span id="mood-yswd-text" class="yswd-text"></span>
+        <button type="button" id="mood-yswd-dismiss" class="yswd-dismiss" title="Hide">✕</button>
+      </div>
+      <div class="welcome-hero-card">
+        <div class="avatar-stage-wrap">
+          <div id="mood-avatar-ring" class="mood-avatar-ring" data-slb-avatar></div>
+            <div id="mood-avatar-sprite" class="avatar-sprite mood-anim-5" title="Your Current Mood Avatar">
+              <div id="mood-avatar-accessory" class="avatar-acc"></div>
+              <span id="mood-avatar-emoji" class="avatar-face">😄</span>
+            </div>
+          </div>
+          <button type="button" id="open-avatar-custom-btn" class="avatar-custom-btn">✨ Customize Avatar</button>
+        </div>
+
+        <div class="welcome-header-copy">
+          <h1 id="welcome-heading">Welcome back! 👋</h1>
+          <p class="welcome-mood-line">
+            Ready for your shift? &bull; Current Mood:
+            <span id="welcome-mood-pill" class="mood-status-pill">Energized</span>
+          </p>
+          <p id="welcome-sub">Access your tools, portals, and management applications</p>
+          <button type="button" id="open-mood-now-btn" class="btn-back btn-small" style="margin-top:0.55rem;">Update Mood</button>
+        </div>
+      </div>
+
+      <div id="category-tabs" class="filter-tabs" role="tablist"></div>
+
+      <div id="dashboard-grid" class="apps-grid"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">🔎</div>
+        <h3>No matching applications</h3>
+        <p>Try clearing your search filter or switching categories.</p>
+      </div>
+    </section>
+
+    <!-- EMBEDDED TOOL VIEWER -->
+    <section id="plugin-container" class="hidden">
+      <iframe id="plugin-frame" title="Application Viewer"></iframe>
+    </section>
+  </div>
+<!-- 1. INFOGRAPHIC BROADCAST VIEWER (Fullscreen + Next + Close / Close All) -->
+  <div id="infographic-viewer-modal" class="bc-overlay hidden" role="dialog" aria-modal="true">
+    <div id="infographic-card-shell" class="ig-shell">
+      <div class="ig-top-controls">
+        <div class="ig-top-left">
+          <span id="ig-queue-indicator" class="ig-queue-pill hidden">1 of 1</span>
+          <span id="ig-due-pill" class="ig-due-pill hidden"></span>
+          <span id="ig-persist-pill" class="ig-persist-pill hidden">Pinned Banner</span>
+        </div>
+        <div class="ig-control-btns">
+          <button type="button" id="ig-fullscreen-btn" class="ig-ctrl-btn" title="Toggle Fullscreen">⛶ Fullscreen</button>
+          <button type="button" id="ig-close-all-btn" class="ig-ctrl-btn hidden" title="Close all open notifications (persistent items move to banner)">Close All</button>
+          <button type="button" id="ig-close-tray-btn" class="ig-ctrl-btn" title="Close (persistent items move to top banner)">✕ Close</button>
+        </div>
+      </div>
+
+      <div id="ig-stage" class="ig-stage"></div>
+
+      <div id="ig-extra-drawer" class="ig-extra-drawer hidden">
+        <div id="ig-doc-preview-wrap" class="ig-doc-preview hidden">
+          <iframe id="ig-doc-frame" title="Attachment Preview"></iframe>
+        </div>
+      </div>
+
+      <!-- SOCIAL EMOJI REACTIONS BAR (Automatically hidden on E.Memos) -->
+      <div id="ig-reaction-bar" class="ig-reaction-bar hidden">
+        <div id="ig-emoji-buttons" class="ig-emoji-buttons"></div>
+        <button type="button" id="ig-who-reacted-btn" class="ig-who-reacted-btn hidden">View reactions</button>
+      </div>
+
+      <div class="ig-footer-bar">
+        <div id="ig-footer-meta" class="ig-footer-meta"></div>
+        <div class="ig-footer-actions">
+          <button type="button" id="ig-toggle-doc-btn" class="btn-back btn-small hidden">View Attachment in App</button>
+          <a id="ig-download-doc-btn" class="btn-back btn-small hidden" target="_blank" rel="noopener">Download File</a>
+          <button type="button" id="ig-ack-trigger-btn" class="btn-primary hidden">Read &amp; Acknowledge</button>
+          <button type="button" id="ig-next-btn" class="btn-back btn-small hidden">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. "WHO REACTED" SOCIAL DETAILS POPOVER -->
+  <div id="reactions-detail-modal" class="bc-overlay bc-overlay-top hidden" role="dialog" aria-modal="true">
+    <div class="bc-dialog bc-dialog-sm">
+      <div class="bc-dialog-head">
+        <h2>Audience Reactions</h2>
+        <button type="button" id="close-reactions-detail-btn" class="bc-x-btn">✕</button>
+      </div>
+      <div id="reactions-filter-tabs" class="bc-hub-tabs"></div>
+      <div id="reactions-user-list" class="bc-reactor-list"></div>
+    </div>
+  </div>
+
+  <!-- 3. TWO-STEP E.MEMO LEGAL CONFIRMATION POP-OUT -->
+  <div id="ememo-confirm-modal" class="bc-overlay bc-overlay-top hidden" role="alertdialog" aria-modal="true">
+    <div class="bc-dialog bc-dialog-sm">
+      <div class="bc-dialog-head">
+        <h2>Confirm Official Acknowledgment</h2>
+      </div>
+      <p class="bc-confirm-copy">
+        Have you thoroughly read and understood <strong id="confirm-memo-name">this E.Memo</strong>?
+        Clicking <strong>Confirm &amp; Sign</strong> records your acknowledgment timestamp and compliance status.
+      </p>
+      <label class="bc-check-line">
+        <input type="checkbox" id="ememo-understand-check" />
+        <span>I confirm that I have read and understood this document completely.</span>
+      </label>
+      <div class="bc-dialog-actions">
+        <button type="button" id="cancel-ememo-confirm-btn" class="btn-back">Go Back &amp; Review</button>
+        <button type="button" id="final-ememo-sign-btn" class="btn-primary" disabled>Confirm &amp; Sign</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. DELETE CONFIRMATION POP-OUT -->
+  <div id="bc-delete-confirm-modal" class="bc-overlay bc-overlay-top hidden" role="alertdialog" aria-modal="true">
+    <div class="bc-dialog bc-dialog-sm">
+      <div class="bc-dialog-head">
+        <h2>Delete Broadcast?</h2>
+        <button type="button" id="bc-delete-cancel-x" class="bc-x-btn">✕</button>
+      </div>
+      <p class="bc-confirm-copy">
+        Are you sure you want to permanently delete <strong id="bc-delete-target-title">this broadcast</strong>?
+        This action cannot be undone.
+      </p>
+      <div class="bc-dialog-actions">
+        <button type="button" id="bc-delete-cancel-btn" class="btn-back">Cancel</button>
+        <button type="button" id="bc-delete-confirm-btn" class="btn-danger">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+  <!-- 5. CLEAN DAILY MOOD CHECK-IN (18-Hour Cycle + Skip-Level 1-on-1) -->
+  <div id="mood-survey-modal" class="bc-overlay hidden" role="dialog" aria-modal="true">
+    <div class="bc-dialog bc-dialog-md">
+      <div class="bc-dialog-head">
+        <h2>How are you feeling today?</h2>
+        <button type="button" id="mood-skip-btn" class="btn-back btn-small">Later</button>
+      </div>
+      <p class="mood-subcopy">A quick 10-second check-in. You'll only be asked once every 18 hours.</p>
+
+      <div id="mood-score-grid" class="mood-score-grid">
+        <button type="button" class="mood-choice" data-score="5"><span>😄</span><strong>Energized</strong></button>
+        <button type="button" class="mood-choice" data-score="4"><span>🙂</span><strong>Good</strong></button>
+        <button type="button" class="mood-choice" data-score="3"><span>😐</span><strong>Okay</strong></button>
+        <button type="button" class="mood-choice" data-score="2"><span>😓</span><strong>Stressed</strong></button>
+        <button type="button" class="mood-choice" data-score="1"><span>😫</span><strong>Burned Out</strong></button>
+      </div>
+
+      <div id="mood-followup-wrap" class="mood-followup hidden">
+        <label id="mood-followup-label" class="mood-label">What's the main driver? (Optional)</label>
+        <div id="mood-driver-chips" class="mood-chip-row"></div>
+
+        <div class="bc-field" style="margin-top:0.75rem;">
+          <label for="mood-comment">Anything you'd like to share? (Optional)</label>
+          <textarea id="mood-comment" rows="2" placeholder="Keep it brief..."></textarea>
+        </div>
+
+        <div class="mood-toggles">
+          <label class="bc-check-inline">
+            <input type="checkbox" id="mood-anon-check" checked />
+            <span>Keep response anonymous in leadership reports</span>
+          </label>
+          <label class="bc-check-inline">
+            <input type="checkbox" id="mood-oneonone-check" />
+            <span><strong>Request a 1-on-1 check-in</strong> <small style="color:#64748b;">(disables anonymous mode)</small></span>
+          </label>
+        </div>
+
+        <div id="mood-oneonone-panel" class="mood-1on1-panel hidden">
+          <div class="bc-grid-2">
+            <div class="bc-field">
+              <label for="mood-1on1-role">Skip-Level Role</label>
+              <select id="mood-1on1-role">
+                <option value="Supervisor" selected>Supervisor</option>
+                <option value="Manager">Manager</option>
+                <option value="Director">Director</option>
+                <option value="Legal/HR">Legal / HR</option>
+              </select>
+            </div>
+            <div class="bc-field">
+              <label for="mood-1on1-search">Tag Specific Person (Optional)</label>
+              <input type="text" id="mood-1on1-search" placeholder="Search name or email..." />
+            </div>
+          </div>
+          <div id="mood-1on1-tag-list" class="bc-tag-selector"></div>
+        </div>
+      </div>
+
+      <div id="mood-status" class="error-msg"></div>
+      <div class="bc-dialog-actions">
+        <button type="button" id="mood-submit-btn" class="btn-primary" disabled>Save Check-In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. BROADCAST COMPOSER + LIVE PREVIEW + IMAGE FIT -->
+  <div id="broadcast-modal" class="bc-overlay hidden" role="dialog" aria-modal="true">
+    <div class="bc-dialog bc-dialog-xl">
+      <div class="bc-dialog-head">
+        <h2 id="broadcast-modal-title">Create Infographic Broadcast</h2>
+        <button type="button" id="close-broadcast-modal-btn" class="bc-x-btn">✕</button>
+      </div>
+
+      <form id="broadcast-form" class="bc-form-scroll">
+        <input type="hidden" id="bc-edit-id" value="" />
+
+        <!-- LIVE PREVIEW PANEL -->
+        <div class="bc-live-preview-box">
+          <div class="bc-live-preview-head">
+            <span>Live Preview</span>
+            <small>Updates as you type</small>
+          </div>
+          <div id="bc-live-banner-preview" class="p-bar p-standard bc-preview-banner hidden"></div>
+          <div id="bc-live-stage-preview" class="ig-stage ig-stage-preview theme-ocean-monitor"></div>
+        </div>
+
+        <div class="bc-grid-3">
+          <div class="bc-field">
+            <label for="bc-type">Broadcast Category</label>
+            <select id="bc-type" required></select>
+          </div>
+          <div class="bc-field">
+            <label for="bc-duration">Display Duration</label>
+            <select id="bc-duration">
+              <option value="1">1 Day (24 Hours)</option>
+              <option value="3">3 Days</option>
+              <option value="5">5 Days</option>
+              <option value="7" selected>1 Week (7 Days)</option>
+              <option value="14">2 Weeks (14 Days)</option>
+              <option value="30">30 Days (Max)</option>
+              <option value="custom">Custom Days (1–30)</option>
+            </select>
+          </div>
+          <div class="bc-field">
+            <label for="bc-due-date">Ack Due Date (Optional)</label>
+            <input type="datetime-local" id="bc-due-date" />
+          </div>
+        </div>
+
+        <div id="bc-custom-days-wrap" class="bc-field hidden">
+          <label for="bc-custom-days">Custom Display Days (1 to 30)</label>
+          <input type="number" id="bc-custom-days" min="1" max="30" value="10" />
+        </div>
+
+        <div class="bc-field">
+          <label>Select Infographic Theme Template</label>
+          <div id="bc-theme-picker" class="bc-theme-grid"></div>
+        </div>
+
+        <div class="bc-grid-2">
+          <div class="bc-field">
+            <label for="bc-title">Headline Title</label>
+            <input type="text" id="bc-title" placeholder="e.g. Q2 Attendance Policy Update" required />
+          </div>
+          <div class="bc-field">
+            <label for="bc-subtitle">Top Pill Badge / Subtitle (Optional)</label>
+            <input type="text" id="bc-subtitle" placeholder="e.g. Site Directive • Effective Immediately" />
+          </div>
+        </div>
+
+        <div class="bc-field">
+          <label for="bc-body">Announcement Details</label>
+          <textarea id="bc-body" rows="4" placeholder="Write the full announcement message clearly..." required></textarea>
+        </div>
+
+        <div class="bc-grid-2">
+          <div class="bc-field">
+            <label for="bc-cta-label">Link / Survey Button Text (Optional)</label>
+            <input type="text" id="bc-cta-label" placeholder="e.g. Open Process KB / Start Survey" />
+          </div>
+          <div class="bc-field">
+            <label for="bc-cta-url">Link / Survey URL (Optional)</label>
+            <input type="url" id="bc-cta-url" placeholder="https://..." />
+          </div>
+        </div>
+
+        <div class="bc-grid-3">
+          <div class="bc-field">
+            <label for="bc-file">Attach PDF / File (Google Drive)</label>
+            <input type="file" id="bc-file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" />
+            <small id="bc-existing-file-note" class="bc-hint"></small>
+          </div>
+          <div class="bc-field">
+            <label for="bc-bg-url">Custom Background Image URL</label>
+            <input type="url" id="bc-bg-url" placeholder="Leave blank for SVG art" />
+          </div>
+          <div class="bc-field">
+            <label for="bc-bg-fit">Background Image Fit</label>
+            <select id="bc-bg-fit">
+              <option value="cover">Expand to Fit (Cover)</option>
+              <option value="contain">Original Aspect Ratio (Contain)</option>
+              <option value="100% 100%">Stretch to Fill</option>
+              <option value="auto">Original Size (Centered)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SMART AUDIENCE BUILDER -->
+        <div class="bc-audience-box">
+          <div class="bc-audience-head">
+            <label>Target Audience &amp; Completion Denominator</label>
+            <span id="bc-denominator-pill" class="bc-denom-pill">Target: 0 Users</span>
+          </div>
+
+          <div class="bc-grid-2">
+            <div class="bc-field">
+              <label for="bc-audience-mode">Audience Mode</label>
+              <select id="bc-audience-mode">
+                <option value="all">All Active Users</option>
+                <option value="roles">By User Role / Group</option>
+                <option value="specific">Specific Selected Users Only</option>
+              </select>
+            </div>
+            <div id="bc-roles-wrap" class="bc-field hidden">
+              <label>Select Included Roles</label>
+              <div id="bc-role-checkboxes" class="bc-role-checks"></div>
+            </div>
+          </div>
+
+          <div id="bc-specific-wrap" class="bc-field hidden">
+            <label>Select Specific Users</label>
+            <input type="text" id="bc-include-search" placeholder="Search name, email, or role..." />
+            <div id="bc-include-list" class="bc-tag-selector"></div>
+          </div>
+
+          <div class="bc-grid-2" style="margin-top:0.5rem;">
+            <div class="bc-field">
+              <label>Exclude Specific Users (Optional)</label>
+              <input type="text" id="bc-exclude-search" placeholder="Search user to exclude..." />
+              <div id="bc-exclude-list" class="bc-tag-selector"></div>
+            </div>
+            <div class="bc-field">
+              <label>@Tag / Mention Users (Optional)</label>
+              <input type="text" id="bc-tag-search" placeholder="Search user to @mention..." />
+              <div id="bc-user-tag-list" class="bc-tag-selector"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bc-flags-row">
+          <label class="bc-check-inline">
+            <input type="checkbox" id="bc-persistent" />
+            <span><strong>Persistent Header Banner</strong> (closing moves it straight to the top banner until completed)</span>
+          </label>
+          <label class="bc-check-inline">
+            <input type="checkbox" id="bc-requires-ack" />
+            <span><strong>Require Agent Acknowledgment</strong> (tracks completion %, pending &amp; due dates; locked ON for E.Memos)</span>
+          </label>
+        </div>
+
+        <div id="bc-status" class="error-msg"></div>
+        <div class="bc-dialog-actions">
+          <button type="button" id="cancel-broadcast-btn" class="btn-back">Cancel</button>
+          <button type="submit" id="save-draft-btn" class="btn-back">Save as Draft</button>
+          <button type="submit" id="publish-broadcast-btn" class="btn-primary">Deploy Live Now</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. INTERACTIVE BROADCAST, COMPLIANCE & MOOD ANALYTICS HUB -->
+  <div id="manage-hub-modal" class="bc-overlay hidden" role="dialog" aria-modal="true">
+    <div class="bc-dialog bc-dialog-xl">
+      <div class="bc-dialog-head">
+        <h2>Broadcast, Compliance &amp; Mood Analytics Hub</h2>
+        <button type="button" id="close-manage-hub-btn" class="bc-x-btn">✕</button>
+      </div>
+
+      <div id="bc-kpi-strip" class="bc-kpi-strip"></div>
+
+      <div class="bc-hub-tabs">
+        <button type="button" data-hubtab="active" class="bc-hub-tab active">Active / Ongoing</button>
+        <button type="button" data-hubtab="ememos" class="bc-hub-tab">E.Memos</button>
+        <button type="button" data-hubtab="compliance" class="bc-hub-tab">Ack &amp; Due-Date</button>
+        <button type="button" data-hubtab="draft" class="bc-hub-tab">Drafts</button>
+        <button type="button" data-hubtab="expired" class="bc-hub-tab">Expired</button>
+        <button type="button" data-hubtab="mood" class="bc-hub-tab">Mood Analytics</button>
+      </div>
+
+      <!-- SEARCH & CATEGORY FILTER BAR -->
+      <div id="bc-hub-filter-bar" class="bc-hub-filter-bar">
+        <input type="text" id="bc-hub-search" placeholder="Search title, message, or creator..." />
+        <select id="bc-hub-type-filter">
+          <option value="all">All Categories</option>
+          <option value="ememo">E.Memos</option>
+          <option value="process_update">Process Updates</option>
+          <option value="announcement">General Announcements</option>
+          <option value="callout">Callouts</option>
+          <option value="survey">Surveys</option>
+          <option value="birthday">Birthdays</option>
+        </select>
+        <select id="bc-hub-sort">
+          <option value="newest">Newest First</option>
+          <option value="completion_low">Lowest Completion First</option>
+          <option value="completion_high">Highest Completion First</option>
+        </select>
+      </div>
+
+      <div id="manage-hub-list" class="bc-hub-list"></div>
+      <div id="manage-hub-detail" class="bc-hub-detail hidden"></div>
+      <div id="manage-hub-mood" class="bc-hub-mood hidden"></div>
+    </div>
+  </div>
+  <script type="module" src="./app.js?v=11"></script>
+  <script src="./avatar/slb-avatar-widget.js?v=4" defer></script>
+</body>
+</html>

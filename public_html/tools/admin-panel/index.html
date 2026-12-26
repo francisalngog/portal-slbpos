@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Management — SLB Portal</title>
+  <script>
+    if (window.self === window.top) {
+      window.location.href = "../../index.html";
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --text-sec: #475569;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ring: rgba(79, 70, 229, 0.15);
+    }
+
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 2rem 1.75rem 3rem; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    /* Page Header */
+    .page-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+    }
+    .page-head h1 { margin: 0 0 0.3rem; font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
+    .role-sub { color: var(--muted); font-size: 0.88rem; margin: 0; }
+    .access-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.4rem 0.85rem; border-radius: 999px;
+      background: #eef2ff; color: #4338ca; font-size: 0.78rem; font-weight: 600;
+    }
+
+    /* KPI Summary Cards */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;
+    }
+    @media (max-width: 860px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.15rem 1.25rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .stat-label { font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .stat-value { font-size: 1.65rem; font-weight: 700; margin-top: 0.3rem; color: var(--text); }
+
+    /* Layout Panels */
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+    @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface); padding: 1.5rem; border-radius: 16px;
+      border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
+    .card-header h2 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+    label.field-label {
+      display: block; font-size: 0.78rem; font-weight: 600;
+      color: var(--text-sec); margin-bottom: 0.35rem;
+    }
+    input[type="email"], input[type="text"], input[type="password"], select {
+      width: 100%; padding: 0.62rem 0.8rem; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 0.88rem; color: var(--text);
+      background: #fff; margin-bottom: 0.85rem; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus {
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring);
+    }
+
+    /* Tool Selection Chips */
+    .tools-header {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.45rem;
+    }
+    .link-btn {
+      background: none; border: none; padding: 0; color: var(--primary);
+      font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    .tools-checks {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 0.5rem; margin-bottom: 1rem;
+    }
+    .tool-chip {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 9px; font-size: 0.81rem; font-weight: 500;
+      cursor: pointer; background: #fcfdff; transition: all 0.14s ease;
+    }
+    .tool-chip:hover { border-color: #cbd5e1; background: #f8fafc; }
+    .tool-chip input { margin: 0; accent-color: var(--primary); }
+
+    /* Toggle Switch */
+    .switch-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.65rem 0.85rem; border-radius: 10px; background: #f8fafc;
+      border: 1px solid var(--border); margin-bottom: 1rem;
+    }
+    .switch-row span { font-size: 0.84rem; font-weight: 600; color: var(--text); }
+
+    /* CSV Upload Box */
+    .drop-zone {
+      border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 1rem;
+      text-align: center; background: #f8fafc; margin-bottom: 0.9rem;
+    }
+    .drop-zone input[type="file"] { font-size: 0.82rem; width: 100%; }
+
+    /* Buttons */
+    .btn-row { display: flex; align-items: center; gap: 0.6rem; }
+    button {
+      padding: 0.62rem 1.1rem; border-radius: 10px; border: none;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #4338ca); color: #fff;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.22);
+    }
+    .btn-primary:hover { box-shadow: 0 5px 14px rgba(79, 70, 229, 0.32); }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-sm { padding: 0.38rem 0.72rem; font-size: 0.78rem; border-radius: 8px; }
+
+    .status-toast {
+      margin-top: 0.7rem; font-size: 0.82rem; font-weight: 500; min-height: 1.15rem; color: var(--text-sec);
+    }
+    .status-toast.ok { color: #15803d; }
+    .status-toast.err { color: #dc2626; }
+
+    /* Directory Table */
+    .table-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;
+    }
+    .table-filters { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .table-filters input, .table-filters select {
+      margin-bottom: 0; width: auto; min-width: 210px; padding: 0.5rem 0.8rem; font-size: 0.84rem;
+    }
+    .table-filters select { min-width: 140px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { text-align: left; padding: 0.85rem 0.75rem; border-bottom: 1px solid #eef2f6; vertical-align: middle; }
+    th {
+      color: var(--muted); font-weight: 600; font-size: 0.74rem;
+      text-transform: uppercase; letter-spacing: 0.05em; background: #f8fafc;
+    }
+    tr:hover td { background: #fcfdff; }
+
+    .user-cell { display: flex; align-items: center; gap: 0.7rem; }
+    .u-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #eef2ff; color: #4338ca; font-weight: 700; font-size: 0.74rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .u-email { font-weight: 600; color: var(--text); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.22rem 0.6rem; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 600; text-transform: capitalize;
+    }
+    .badge-admin { background: #eef2ff; color: #4338ca; }
+    .badge-manager { background: #fffbeb; color: #b45309; }
+    .badge-user { background: #f1f5f9; color: #475569; }
+    .badge-active { background: #ecfdf5; color: #059669; }
+    .badge-off { background: #fef2f2; color: #dc2626; }
+
+    .tool-pill {
+      display: inline-block; padding: 0.16rem 0.5rem; margin: 0.12rem 0.2rem 0.12rem 0;
+      border-radius: 6px; background: #f1f5f9; color: #334155;
+      font-size: 0.73rem; font-weight: 500;
+    }
+    .tool-pill.all { background: #eef2ff; color: #4338ca; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <h1>User &amp; Access Management</h1>
+        <p id="role-banner" class="role-sub">Verifying your administrative permissions...</p>
+      </div>
+      <div id="role-pill" class="access-pill">Checking role...</div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Registered</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Accounts</div>
+        <div class="stat-value" id="stat-active">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Managers</div>
+        <div class="stat-value" id="stat-managers">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Administrators</div>
+        <div class="stat-value" id="stat-admins">0</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Add / Update Single User -->
+      <div class="card">
+        <div class="card-header">
+          <h2 id="form-title">Add or Update User</h2>
+          <button type="button" id="clear-form-btn" class="link-btn">Reset form</button>
+        </div>
+
+        <form id="user-form">
+          <div class="form-row">
+            <div>
+              <label class="field-label" for="u-email">Work Email Address</label>
+              <input type="email" id="u-email" placeholder="user@slbpos.com" required />
+            </div>
+            <div>
+              <label class="field-label" for="u-role">Portal Role</label>
+              <select id="u-role">
+                <option value="user">User</option>
+                <option value="manager">Manager</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="field-label" for="u-password">Default Password (optional — only for Email/Password login)</label>
+          <input type="password" id="u-password" placeholder="Leave blank if signing in via Google or Microsoft" />
+
+          <div class="tools-header">
+            <label class="field-label" style="margin:0;">Allowed Applications</label>
+            <div>
+              <button type="button" id="select-all-tools" class="link-btn">Select all</button>
+              <span style="color:#cbd5e1;margin:0 4px;">|</span>
+              <button type="button" id="clear-all-tools" class="link-btn">Clear</button>
+            </div>
+          </div>
+          <div id="tool-checkboxes" class="tools-checks"></div>
+
+          <div class="switch-row">
+            <span>Account Active (Allow portal sign-in)</span>
+            <input type="checkbox" id="u-active" checked style="width:18px;height:18px;accent-color:var(--primary);" />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">Save User Permissions</button>
+          </div>
+          <div id="single-status" class="status-toast"></div>
+        </form>
+      </div>
+
+      <!-- CSV Bulk Upload -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Bulk Import Users (CSV)</h2>
+          <button type="button" id="download-sample" class="link-btn">Download sample CSV</button>
+        </div>
+        <p style="font-size:0.83rem;color:var(--muted);margin:0 0 1rem;line-height:1.5;">
+          Upload a <code>.csv</code> or <code>.txt</code> list containing one email address per line. Selected "Allowed Applications" on the left will be assigned automatically.
+        </p>
+
+        <div class="drop-zone">
+          <input type="file" id="csv-file" accept=".csv,.txt" />
+        </div>
+
+        <label class="field-label" for="bulk-password">Default Password for New Accounts (optional)</label>
+        <input type="text" id="bulk-password" placeholder="Leave blank for Google/Microsoft SSO users" />
+
+        <label class="field-label" for="bulk-role">Assign Role</label>
+        <select id="bulk-role">
+          <option value="user">User</option>
+          <option value="manager">Manager</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <button type="button" id="bulk-btn" class="btn-primary" style="width:100%;">Upload &amp; Provision Accounts</button>
+        <div id="bulk-status" class="status-toast"></div>
+      </div>
+    </div>
+
+    <!-- Registered Users Directory -->
+    <div class="card" style="overflow-x:auto;">
+      <div class="table-toolbar">
+        <h2 style="margin:0;font-size:1.08rem;">Registered Users Directory</h2>
+        <div class="table-filters">
+          <input type="text" id="dir-search" placeholder="Search by email..." />
+          <select id="dir-role-filter">
+            <option value="all">All Roles</option>
+            <option value="admin">Admins</option>
+            <option value="manager">Managers</option>
+            <option value="user">Users</option>
+          </select>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Application Access</th>
+            <th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="users-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, createUserWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAQRzuG1STBemyadjJ8qZNtZdPKP5FHbVQ",
+      authDomain: "company-portal-92c35.firebaseapp.com",
+      projectId: "company-portal-92c35",
+      storageBucket: "company-portal-92c35.firebasestorage.app",
+      messagingSenderId: "389555441000",
+      appId: "1:389555441000:web:96fc160de31a0083fa5add",
+      measurementId: "G-SGZSY839TP"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const secondaryApp = initializeApp(firebaseConfig, "Secondary");
+    const secondaryAuth = getAuth(secondaryApp);
+
+    let currentRole = "user";
+    let allTools = [];
+    let toolNameMap = {};
+    let cachedUsers = [];
+
+    const roleBanner = document.getElementById("role-banner");
+    const rolePill = document.getElementById("role-pill");
+    const uRoleSelect = document.getElementById("u-role");
+    const bulkRoleSelect = document.getElementById("bulk-role");
+    const toolCheckboxes = document.getElementById("tool-checkboxes");
+    const usersTbody = document.getElementById("users-tbody");
+    const singleStatus = document.getElementById("single-status");
+    const bulkStatus = document.getElementById("bulk-status");
+    const dirSearch = document.getElementById("dir-search");
+    const dirRoleFilter = document.getElementById("dir-role-filter");
+
+    async function loadToolsManifest() {
+      const res = await fetch(`../../tools.json?t=${Date.now()}`, { cache: "no-store" });
+      allTools = await res.json();
+      toolNameMap = {};
+      allTools.forEach(t => { toolNameMap[t.id] = t.name; });
+
+      toolCheckboxes.innerHTML = allTools.map(t => `
+        <label class="tool-chip">
+          <input type="checkbox" class="tool-cb" value="${t.id}" />
+          <span>${t.name}</span>
+        </label>
+      `).join("") + `
+        <label class="tool-chip">
+          <input type="checkbox" class="tool-cb" value="*" />
+          <span><strong>All Apps (*)</strong></span>
+        </label>
+      `;
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) return;
+      const snap = await getDoc(doc(db, "users", user.email.toLowerCase()));
+      if (!snap.exists()) return;
+      currentRole = snap.data().role;
+
+      if (currentRole === "manager") {
+        roleBanner.textContent = "Manager access — you can onboard, update, and deactivate standard User accounts.";
+        rolePill.textContent = "Manager Mode";
+        [uRoleSelect, bulkRoleSelect].forEach(sel => {
+          sel.innerHTML = `<option value="user">User</option>`;
+        });
+      } else if (currentRole === "admin") {
+        roleBanner.textContent = "Administrator access — full control over Users, Managers, Admins, and application permissions.";
+        rolePill.textContent = "Admin Mode";
+      } else {
+        document.body.innerHTML = "<div style='padding:2rem;'>Access denied. Managers and Administrators only.</div>";
+        return;
+      }
+
+      await loadToolsManifest();
+      await loadUsers();
+    });
+
+    async function loadUsers() {
+      const querySnap = await getDocs(collection(db, "users"));
+      cachedUsers = [];
+      querySnap.forEach((docSnap) => {
+        cachedUsers.push({ email: docSnap.id, ...docSnap.data() });
+      });
+
+      cachedUsers.sort((a, b) => a.email.localeCompare(b.email));
+      updateStats();
+      renderTable();
+    }
+
+    function updateStats() {
+      document.getElementById("stat-total").textContent = cachedUsers.length;
+      document.getElementById("stat-active").textContent = cachedUsers.filter(u => u.active !== false).length;
+      document.getElementById("stat-managers").textContent = cachedUsers.filter(u => u.role === "manager").length;
+      document.getElementById("stat-admins").textContent = cachedUsers.filter(u => u.role === "admin").length;
+    }
+
+    function renderTable() {
+      const q = dirSearch.value.trim().toLowerCase();
+      const rf = dirRoleFilter.value;
+
+      const rows = cachedUsers.filter(u => {
+        const matchEmail = !q || u.email.toLowerCase().includes(q);
+        const matchRole = rf === "all" || u.role === rf;
+        return matchEmail && matchRole;
+      });
+
+      usersTbody.innerHTML = "";
+
+      rows.forEach((data) => {
+        const email = data.email;
+        const canEdit = currentRole === "admin" || (currentRole === "manager" && data.role === "user");
+        const initials = email.substring(0, 2).toUpperCase();
+        const statusHtml = data.active !== false
+          ? `<span class="badge badge-active">● Active</span>`
+          : `<span class="badge badge-off">● Disabled</span>`;
+
+        const toolsList = data.allowedTools || [];
+        let toolsHtml = `<span style="color:var(--muted);font-size:0.78rem;">None assigned</span>`;
+        if (toolsList.includes("*") || data.role === "admin") {
+          toolsHtml = `<span class="tool-pill all">All Applications (*)</span>`;
+        } else if (toolsList.length > 0) {
+          toolsHtml = toolsList.map(id => `<span class="tool-pill">${toolNameMap[id] || id}</span>`).join("");
+        }
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <div class="user-cell">
+              <div class="u-avatar">${initials}</div>
+              <span class="u-email">${email}</span>
+            </div>
+          </td>
+          <td><span class="badge badge-${data.role}">${data.role}</span></td>
+          <td>${statusHtml}</td>
+          <td>${toolsHtml}</td>
+          <td style="text-align:right;white-space:nowrap;">
+            ${canEdit ? `
+              <button type="button" class="btn-outline btn-sm edit-btn" data-email="${email}">Edit</button>
+              <button type="button" class="btn-danger btn-sm del-btn" data-email="${email}">Remove</button>
+            ` : `<span style="color:var(--muted);font-size:0.78rem;">Protected</span>`}
+          </td>
+        `;
+        usersTbody.appendChild(tr);
+      });
+
+      document.querySelectorAll(".edit-btn").forEach(btn => {
+        btn.addEventListener("click", () => populateEditForm(btn.dataset.email));
+      });
+      document.querySelectorAll(".del-btn").forEach(btn => {
+        btn.addEventListener("click", () => deleteUser(btn.dataset.email));
+      });
+    }
+
+    dirSearch.addEventListener("input", renderTable);
+    dirRoleFilter.addEventListener("change", renderTable);
+
+    document.getElementById("select-all-tools").addEventListener("click", () => {
+      document.querySelectorAll(".tool-cb").forEach(cb => { if (cb.value !== "*") cb.checked = true; });
+    });
+
+    document.getElementById("clear-all-tools").addEventListener("click", () => {
+      document.querySelectorAll(".tool-cb").forEach(cb => { cb.checked = false; });
+    });
+
+    document.getElementById("clear-form-btn").addEventListener("click", () => {
+      document.getElementById("user-form").reset();
+      document.getElementById("u-active").checked = true;
+      document.getElementById("form-title").textContent = "Add or Update User";
+      singleStatus.textContent = "";
+    });
+
+    document.getElementById("download-sample").addEventListener("click", () => {
+      const blob = new Blob(["agent1@slbpos.com\nagent2@slbpos.com\n"], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "portal-users-sample.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    async function populateEditForm(email) {
+      const snap = await getDoc(doc(db, "users", email));
+      if (!snap.exists()) return;
+      const data = snap.data();
+      document.getElementById("form-title").textContent = `Editing: ${email}`;
+      document.getElementById("u-email").value = email;
+      document.getElementById("u-password").value = "";
+      document.getElementById("u-role").value = data.role;
+      document.getElementById("u-active").checked = data.active !== false;
+      const allowed = data.allowedTools || [];
+      document.querySelectorAll(".tool-cb").forEach(cb => {
+        cb.checked = allowed.includes(cb.value);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function deleteUser(email) {
+      if (!confirm(`Remove ${email} from the portal allowlist?`)) return;
+      try {
+        await deleteDoc(doc(db, "users", email));
+        await loadUsers();
+      } catch (err) {
+        alert("Permission denied or error: " + err.message);
+      }
+    }
+
+    function getSelectedTools() {
+      return Array.from(document.querySelectorAll(".tool-cb:checked")).map(cb => cb.value);
+    }
+
+    document.getElementById("user-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      singleStatus.className = "status-toast";
+      singleStatus.textContent = "Saving permissions...";
+      const email = document.getElementById("u-email").value.trim().toLowerCase();
+      const password = document.getElementById("u-password").value;
+      const role = uRoleSelect.value;
+      const active = document.getElementById("u-active").checked;
+      const allowedTools = getSelectedTools();
+
+      try {
+        if (password) {
+          try {
+            await createUserWithEmailAndPassword(secondaryAuth, email, password);
+          } catch (authErr) {
+            if (authErr.code !== "auth/email-already-in-use") throw authErr;
+          }
+        }
+        await setDoc(doc(db, "users", email), { role, active, allowedTools });
+        singleStatus.className = "status-toast ok";
+        singleStatus.textContent = `✓ Saved ${email} (${role}).`;
+        document.getElementById("user-form").reset();
+        document.getElementById("u-active").checked = true;
+        document.getElementById("form-title").textContent = "Add or Update User";
+        await loadUsers();
+      } catch (err) {
+        singleStatus.className = "status-toast err";
+        singleStatus.textContent = "Error: " + err.message;
+      }
+    });
+
+    document.getElementById("bulk-btn").addEventListener("click", async () => {
+      const fileInput = document.getElementById("csv-file");
+      const defaultPass = document.getElementById("bulk-password").value.trim();
+      const role = bulkRoleSelect.value;
+      const allowedTools = getSelectedTools();
+
+      if (!fileInput.files.length) {
+        bulkStatus.className = "status-toast err";
+        bulkStatus.textContent = "Please choose a CSV file first.";
+        return;
+      }
+
+      bulkStatus.className = "status-toast";
+      bulkStatus.textContent = "Processing accounts...";
+
+      const text = await fileInput.files[0].text();
+      const emails = text
+        .split(/[\r\n,;]+/)
+        .map(s => s.trim().toLowerCase())
+        .filter(s => s.includes("@") && !s.startsWith("email"));
+
+      if (!emails.length) {
+        bulkStatus.className = "status-toast err";
+        bulkStatus.textContent = "No valid email addresses found in file.";
+        return;
+      }
+
+      let success = 0;
+      let failed = 0;
+      for (const email of emails) {
+        try {
+          if (defaultPass) {
+            try {
+              await createUserWithEmailAndPassword(secondaryAuth, email, defaultPass);
+            } catch (authErr) {
+              if (authErr.code !== "auth/email-already-in-use") throw authErr;
+            }
+          }
+          await setDoc(doc(db, "users", email), {
+            role,
+            active: true,
+            allowedTools: allowedTools.length ? allowedTools : ["callflow", "timekeeping", "ryg-tool"]
+          });
+          success++;
+        } catch (err) {
+          failed++;
+        }
+      }
+
+      bulkStatus.className = "status-toast ok";
+      bulkStatus.textContent = `✓ Imported ${success} user(s).${failed ? ` Failed: ${failed}.` : ""}`;
+      await loadUsers();
+    });
+  </script>
+</body>
+</html>

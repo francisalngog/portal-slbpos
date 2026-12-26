@@ -1,0 +1,369 @@
+/* SLBPOS Interactive 3D Emoji Widget — In-Page & Survey-Synced Styles (v3) */
+.slb3d-dock-ready {
+  position: relative !important;
+  overflow: visible !important;
+  transition: transform 0.25s ease, box-shadow 0.3s ease !important;
+}
+.slb3d-dock-ready > * {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.slb3d-dock-away {
+  cursor: pointer !important;
+}
+.slb3d-dock-away::after {
+  content: "Recall";
+  position: absolute;
+  inset: 6px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 10px/1 'Inter', system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #475569;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #f1f5f9);
+  opacity: 0.9;
+}
+
+.slb3d-floater {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 168px;
+  height: 168px;
+  z-index: 20;
+  pointer-events: none;
+  will-change: transform;
+  user-select: none;
+  transition: opacity 0.22s ease;
+}
+.slb3d-floater.is-roaming {
+  z-index: 35;
+}
+.slb3d-floater.is-customizing {
+  z-index: 9965 !important;
+}
+.slb3d-floater.slb3d-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.slb3d-floater iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent !important;
+  pointer-events: none;
+  display: block;
+}
+
+.slb3d-roam-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 76px;
+  height: 16px;
+  margin-left: -38px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(15,23,42,0.28) 0%, rgba(15,23,42,0) 72%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.slb3d-floater.is-roaming .slb3d-roam-shadow {
+  opacity: 1;
+}
+
+.slb3d-hit {
+  position: absolute;
+  left: 26px;
+  top: 22px;
+  width: 116px;
+  height: 120px;
+  border-radius: 999px;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.slb3d-hit:active {
+  cursor: grabbing;
+}
+
+.slb3d-speech {
+  position: absolute;
+  bottom: calc(100% - 16px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px) scale(0.88);
+  background: #0f172a;
+  color: #ffffff;
+  font: 700 11.5px/1.25 'Inter', system-ui, sans-serif;
+  white-space: nowrap;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 6px 13px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 5;
+}
+.slb3d-speech.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+.slb3d-speech::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  margin-left: -4px;
+  width: 8px;
+  height: 8px;
+  background: #0f172a;
+  transform: rotate(45deg);
+}
+
+.slb3d-hud {
+  position: absolute;
+  top: calc(100% - 16px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 6;
+  white-space: nowrap;
+}
+.slb3d-floater:hover .slb3d-hud {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.slb3d-floater.is-customizing .slb3d-hud {
+  display: none;
+}
+.slb3d-hud button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #e2e8f0;
+  font: 700 10px/1 'Inter', system-ui, sans-serif;
+  padding: 5px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.slb3d-hud button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+.slb3d-hud button.active {
+  background: #f59e0b;
+  color: #0f172a;
+}
+
+.slb3d-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9950;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.slb3d-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.slb3d-modal {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 22px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.38);
+  overflow: hidden;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.slb3d-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.slb3d-modal-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.slb3d-preview-slot {
+  height: 142px;
+  background: radial-gradient(circle at 50% 45%, #1e293b 0%, #0f172a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.slb3d-close-btn {
+  border: 0;
+  background: #f1f5f9;
+  color: #475569;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.slb3d-close-btn:hover { background: #e2e8f0; color: #0f172a; }
+.slb3d-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 20px;
+  background: #f8fafc;
+  border-bottom: 1px solid #f1f5f9;
+  overflow-x: auto;
+}
+.slb3d-tab {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  font: 700 11px/1 'Inter', system-ui, sans-serif;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.slb3d-tab.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+.slb3d-modal-body {
+  padding: 14px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+.slb3d-subbar { display: flex; gap: 6px; margin-bottom: 12px; }
+.slb3d-subbtn {
+  flex: 1;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font: 700 11px/1 'Inter', system-ui, sans-serif;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.slb3d-subbtn.active { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+.slb3d-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+.slb3d-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font: 700 10.5px/1.2 'Inter', system-ui, sans-serif;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.slb3d-card:hover { background: #f1f5f9; border-color: #cbd5e1; }
+.slb3d-card.active {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.18);
+}
+.slb3d-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 2px solid rgba(15, 23, 42, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+.slb3d-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 20px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+.slb3d-roam-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 12px/1 'Inter', system-ui, sans-serif;
+  color: #334155;
+  cursor: pointer;
+}
+.slb3d-done-btn {
+  border: 0;
+  background: #0f172a;
+  color: #ffffff;
+  font: 700 12px/1 'Inter', system-ui, sans-serif;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.slb3d-done-btn:hover { background: #1e293b; }
+
+/* Hide legacy 2D emoji inside the dock */
+#mood-avatar-ring > *:not(iframe),
+[data-slb-avatar] > *:not(iframe) {
+  display: none !important;
+}
+
+/* Subtler, calmer 3D presence */
+.slb3d-floater {
+  width: 128px;
+  height: 128px;
+  opacity: 0.94;
+}
+.slb3d-speech {
+  display: none; /* removes noisy "Back at my post!" bubble */
+}
+
+/* Keep HUD visible when focused or clicked */
+.slb3d-floater:hover .slb3d-hud,
+.slb3d-floater:focus-within .slb3d-hud,
+.slb3d-hud.is-pinned {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}

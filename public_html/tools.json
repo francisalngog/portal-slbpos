@@ -1,0 +1,68 @@
+[
+  {
+    "id": "callflow",
+    "name": "Saves-First Retention & Mobile Call Assistant",
+    "description": "Manage customer retention strategies, mobile call workflows, and outreach assistance.",
+    "category": "Operations",
+    "badge": "RETENTION & CALLS",
+    "theme": "indigo",
+    "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3'/></svg>",
+    "url": "./tools/callflow/index.html",
+    "minRole": "user"
+  },
+  {
+    "id": "timekeeping",
+    "name": "Time Keeping Tool",
+    "description": "Track shift hours, breaks, schedules, and daily attendance records.",
+    "category": "Operations",
+    "badge": "OPERATIONS",
+    "theme": "amber",
+    "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>",
+    "url": "./tools/timekeeping/index.html",
+    "minRole": "user"
+  },
+  {
+    "id": "hr-portal",
+    "name": "HR Management Portal",
+    "description": "Access employee records, leave requests, organization directory, and HR resources.",
+    "category": "HR & Coaching",
+    "badge": "HUMAN RESOURCES",
+    "theme": "emerald",
+    "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M22 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/></svg>",
+    "url": "./tools/hr-portal/index.html",
+    "minRole": "manager"
+  },
+  {
+    "id": "coaching-portal",
+    "name": "Coaching Portal",
+    "description": "Track agent coaching logs, feedback sessions, and development action plans.",
+    "category": "HR & Coaching",
+    "badge": "COACHING",
+    "theme": "purple",
+    "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/><path d='M8 10h.01'/><path d='M12 10h.01'/><path d='M16 10h.01'/></svg>",
+    "url": "./tools/coaching-portal/index.html",
+    "minRole": "manager"
+  },
+  {
+    "id": "ryg-tool",
+    "name": "RYG Tool",
+    "description": "Red-Yellow-Green performance status, KPI tracker, and agent metrics.",
+    "category": "Analytics & KPI",
+    "badge": "PERFORMANCE",
+    "theme": "rose",
+    "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='18' x2='18' y1='20' y2='10'/><line x1='12' x2='12' y1='20' y2='4'/><line x1='6' x2='6' y1='20' y2='14'/></svg>",
+    "url": "./tools/ryg-tool/index.html",
+    "minRole": "user"
+  },
+  {
+    "id": "admin-panel",
+    "name": "User Management",
+    "description": "Manage system users, roles, permissions, tool access, and CSV uploads.",
+    "category": "Admin Tools",
+    "badge": "ADMINISTRATION",
+    "theme": "slate",
+    "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/><path d='m9 12 2 2 4-4'/></svg>",
+    "url": "./tools/admin-panel/index.html",
+    "minRole": "manager"
+  }
+]
