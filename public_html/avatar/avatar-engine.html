@@ -894,7 +894,8 @@ void main() {
       antialias: true,
       powerPreference: 'high-performance'
     });
-    var dprCap = smallDevice ? 1.5 : 1.75;
+    renderer.setClearColor(0x000000, 0);
+var dprCap = smallDevice ? 1.5 : 1.75;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
     renderer.outputEncoding = T.sRGBEncoding;
 
@@ -5416,7 +5417,7 @@ void main() {
   else window.addEventListener('load', boot);
 })();
 </script>
-<style id="focus-mode">body{padding:0!important;margin:0!important;background:#0b0907!important;overflow:hidden!important;}.solo-root{position:fixed!important;inset:0!important;max-width:none!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;display:block!important;}.solo-root>*{display:none!important;}.solo-root>.solo{display:block!important;}.solo{width:100%!important;height:100%!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;display:block!important;}.solo>*{display:none!important;}.solo>#stage{display:block!important;}#stage{width:100%!important;height:100%!important;border-radius:0!important;box-shadow:none!important;}#actor{width:min(96vmin,620px)!important;height:min(96vmin,620px)!important;margin-left:calc(-0.5 * min(96vmin,620px))!important;margin-top:calc(-0.5 * min(96vmin,620px))!important;}</style><script>(function(){var s=document.getElementById("stage");if(!s)return;var c=s.parentElement,r=c.parentElement;if(!c||!r)return;c.classList.add("solo");r.classList.add("solo-root");setTimeout(function(){window.dispatchEvent(new Event("resize"));},80);setTimeout(function(){window.dispatchEvent(new Event("resize"));},400);})();</script><script>
+<style id="focus-mode">html:not(.tw-transparent) body{padding:0!important;margin:0!important;background:#0b0907!important;overflow:hidden!important;}html.tw-transparent body{padding:0!important;margin:0!important;background:transparent!important;overflow:hidden!important;}.solo-root{position:fixed!important;inset:0!important;max-width:none!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;display:block!important;}.solo-root>*{display:none!important;}.solo-root>.solo{display:block!important;}.solo{width:100%!important;height:100%!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;display:block!important;}.solo>*{display:none!important;}.solo>#stage{display:block!important;}#stage{width:100%!important;height:100%!important;border-radius:0!important;box-shadow:none!important;}#actor{width:min(96vmin,620px)!important;height:min(96vmin,620px)!important;margin-left:calc(-0.5 * min(96vmin,620px))!important;margin-top:calc(-0.5 * min(96vmin,620px))!important;}</style><script>(function(){var s=document.getElementById("stage");if(!s)return;var c=s.parentElement,r=c.parentElement;if(!c||!r)return;c.classList.add("solo");r.classList.add("solo-root");setTimeout(function(){window.dispatchEvent(new Event("resize"));},80);setTimeout(function(){window.dispatchEvent(new Event("resize"));},400);})();</script><script>
 (function(){
   var LINES=["Hmm…","Let me think.","I have an idea.","Noted.","Almost there.","Interesting.","What if we…","Give me a second."];
   var POSES=["chin","shush","crossed","thumbs"];
