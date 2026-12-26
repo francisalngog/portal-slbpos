@@ -219,7 +219,7 @@ body {
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 100;
   height: 64px;
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
@@ -1517,7 +1517,7 @@ body {
 /* === v11 Modern UI Overhaul === */
 body { background: radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 45%), radial-gradient(circle at 88% 8%, rgba(59, 130, 246, 0.07) 0%, transparent 40%), #f6f8fc; font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif; color: #0f172a; }
 h1, h2, h3, .brand-title, .welcome-header-copy h1, .auth-brand h1 { letter-spacing: -0.025em; }
-.topbar { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(15, 23, 42, 0.08); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }
+.topbar { position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(15, 23, 42, 0.08); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }
 .welcome-hero-card { display: flex; align-items: center; gap: 1.75rem; padding: 1.75rem 2rem; border-radius: 24px; background: linear-gradient(135deg, #ffffff 0%, #f8faff 55%, #eef2ff 100%); border: 1px solid rgba(99, 102, 241, 0.14); box-shadow: 0 12px 36px -12px rgba(15, 23, 42, 0.08); }
 #mood-avatar-ring, .mood-avatar-ring { width: 116px; height: 116px; flex-shrink: 0; border: none !important; box-shadow: none !important; background: transparent !important; overflow: visible !important; border-radius: 0 !important; transition: transform 0.22s ease; }
 #mood-avatar-ring:hover, .mood-avatar-ring:hover { transform: scale(1.03); box-shadow: 0 14px 32px -8px rgba(79, 70, 229, 0.32), 0 0 0 1px rgba(79, 70, 229, 0.25); }
