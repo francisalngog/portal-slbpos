@@ -1849,7 +1849,7 @@ var dprCap = smallDevice ? 1.5 : 1.75;
     var scaleX = 1, scaleY = 1, velSX = 0, velSY = 0;
     var ragX = 0, ragY = 0, velRagX = 0, velRagY = 0, jelly = 0;
     var lookX = 0, lookY = 0, lookTX = 0, lookTY = 0;
-    var dragging = false, dragSX = 0, dragSY = 0, dragMoved = 0, dragYaw = 0, dragPitch = 0;
+    var dragging = false, dragSX = 0, dragSY = 0, dragMoved = 0, dragYaw = 0, dragPitch = 0; var lockYaw = 0; var targetLockYaw = 0;
     var blinkPhase = 0, blinking = false, blinkTimer = 0, nextBlinkGap = 2.5;
     var roamTimer = 0, idleTimer = 0, nextIdleGap = 5;
     var speechTimer = null;
@@ -2532,7 +2532,7 @@ var dprCap = smallDevice ? 1.5 : 1.75;
       curr.postPitch = lerp(curr.postPitch, targ.postPitch, 0.12);
       curr.postRoll = lerp(curr.postRoll, targ.postRoll, 0.12);
 
-      headRig.rotation.y = lookX * 0.36 + dragYaw + curr.postYaw;
+      lockYaw += (targetLockYaw - lockYaw) * 0.14; headRig.rotation.y = lookX * 0.36 + dragYaw + curr.postYaw + lockYaw;
       headRig.rotation.x = lookY * 0.24 + dragPitch + curr.postPitch;
       headRig.rotation.z = -lookX * 0.08 + curr.postRoll;
       U.uEyeGaze.value.set(lookX, -lookY);
@@ -4890,7 +4890,7 @@ var dprCap = smallDevice ? 1.5 : 1.75;
       }
 
       if (d.type === 'tw:tilt') {
-        if (typeof d.yaw === 'number') dragYaw = Math.max(-1.4, Math.min(1.4, d.yaw));
+        if (typeof d.yaw === 'number') dragYaw = Math.max(-Math.PI, Math.min(Math.PI, d.yaw));
         if (typeof d.pitch === 'number') dragPitch = Math.max(-0.9, Math.min(0.9, d.pitch));
         if (typeof d.vx === 'number') velRagX += d.vx;
         if (typeof d.vy === 'number') velRagY += d.vy;
@@ -4898,7 +4898,7 @@ var dprCap = smallDevice ? 1.5 : 1.75;
         return;
       }
 
-      if (d.type === 'tw:poke') {
+      if (d.type === 'tw:yaw') { targetLockYaw = Math.max(-Math.PI, Math.min(Math.PI, Number(d.yaw) || 0)); return; } if (d.type === 'tw:poke') {
         jellyKick(d.kx || 0.18, d.ky || -0.16);
         spawnParticle(d.particle || '*');
         runReaction(d.reaction || 'poke');
