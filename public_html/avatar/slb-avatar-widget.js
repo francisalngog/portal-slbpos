@@ -493,7 +493,7 @@ function post(msg, force) {
           '<h3>✨ Customize Your 3D Emoji Avatar</h3>' +
           '<button type="button" class="slb3d-close-btn" id="slb3d-close">✕</button>' +
         '</div>' +
-        '<div class="slb3d-preview-slot" id="slb3d-preview-slot"></div>' +
+        '<div class="slb3d-preview-slot" id="slb3d-preview-slot"></div>' + '<div class="slb3d-turn-bar" id="slb3d-turn-bar"><div class="slb3d-turn-btns"><button type="button" data-yaw="0" class="active">Front</button><button type="button" data-yaw="-1.57">Left</button><button type="button" data-yaw="3.14">Back</button><button type="button" data-yaw="1.57">Right</button></div><input type="range" id="slb3d-yaw-slider" min="-3.14" max="3.14" step="0.05" value="0" aria-label="Rotate avatar 360 degrees" /></div>' +
         '<div class="slb3d-tabs" id="slb3d-tabs"></div>' +
         '<div class="slb3d-modal-body" id="slb3d-body"></div>' +
         '<div class="slb3d-modal-foot">' +
@@ -612,7 +612,7 @@ function post(msg, force) {
     }
     function closeCustomizer() {
       isCustomizing = false;
-      backdrop.classList.remove("open"); post({ type: "tw:yaw", yaw: 0 }, true);
+      backdrop.classList.remove("open"); post({ type: "tw:yaw", yaw: 0 }, true); var ys = backdrop.querySelector("#slb3d-yaw-slider"); if (ys) ys.value = "0"; backdrop.querySelectorAll("[data-yaw]").forEach(function (b) { b.classList.toggle("active", Number(b.dataset.yaw) === 0); });
       updateModeUI();
       var hud = document.querySelector(".slb3d-hud");
       if (hud) hud.classList.remove("is-pinned");
@@ -650,7 +650,7 @@ if (window.SLBPortalAvatar && typeof window.SLBPortalAvatar.customize === "funct
     syncRingVisual();
     updateModeUI();
 
-    window.SLBPortalAvatar = {
+    var turnSlider = backdrop.querySelector("#slb3d-yaw-slider"); var turnBtns = backdrop.querySelectorAll("[data-yaw]"); function syncTurnUI(val) { if (turnSlider) turnSlider.value = String(val); turnBtns.forEach(function (b) { b.classList.toggle("active", Math.abs(Number(b.dataset.yaw) - val) < 0.15); }); } turnBtns.forEach(function (b) { b.addEventListener("click", function () { var val = Number(b.dataset.yaw) || 0; syncTurnUI(val); post({ type: "tw:yaw", yaw: val }, true); }); }); if (turnSlider) { turnSlider.addEventListener("input", function () { var val = Number(turnSlider.value) || 0; syncTurnUI(val); post({ type: "tw:yaw", yaw: val }, true); }); } function say(text, ms) { showBubble(text, ms || 2600); } var MOOD_FX = { 5: "star", 4: "love", 3: "", 2: "sweat", 1: "hug" }; var MOOD_SAY = { 5: "Amazing energy!", 4: "Feeling great!", 3: "Steady and balanced.", 2: "Hang in there!", 1: "Sending a big hug!" }; function bindModalObserver(id, onOpen, onClose) { var el = document.getElementById(id); if (!el) return; var wasOpen = !el.classList.contains("hidden"); var obs = new MutationObserver(function () { var isOpen = !el.classList.contains("hidden"); if (isOpen && !wasOpen) onOpen(); else if (!isOpen && wasOpen) onClose(); wasOpen = isOpen; }); obs.observe(el, { attributes: true, attributeFilter: ["class"] }); } bindModalObserver("mood-survey-modal", function () { post({ type: "tw:yaw", yaw: -0.25 }, true); say("How are you feeling today?", 2800); }, function () { post({ type: "tw:yaw", yaw: 0 }, true); syncMoodFromPage(); }); function handleMoodBtnEvent(e) { var t = e.target; if (!t || !t.closest) return; var grid = t.closest("#mood-score-grid"); if (!grid) return; var btn = t.closest("button, .mood-choice, [data-score], [data-mood], [data-mood-score]"); if (!btn || !grid.contains(btn)) return; var s = Number(btn.getAttribute("data-score") || btn.getAttribute("data-mood") || btn.getAttribute("data-mood-score")); if (!(s >= 1 && s <= 5)) { var m = (btn.textContent || "").match(/[1-5]/); if (m) s = Number(m[0]); } if (s >= 1 && s <= 5) { lastSyncedMood = s; post({ type: "tw:mood", mood: s }, true); post({ type: "tw:fx", fx: MOOD_FX[s] || "", duration: 2200 }, true); say(MOOD_SAY[s] || "", 2000); } } ["pointerenter", "mouseover", "click"].forEach(function (ev) { document.addEventListener(ev, handleMoodBtnEvent, true); }); document.addEventListener("click", function (e) { var t = e.target; if (!t || !t.closest) return; if (t.closest("#mood-submit-btn")) { post({ type: "tw:fx", fx: lastSyncedMood >= 4 ? "star" : "love", duration: 2800 }, true); say("Check-in saved! Thanks for sharing.", 2600); } }, true); bindModalObserver("infographic-viewer-modal", function () { post({ type: "tw:yaw", yaw: -0.2 }, true); say("Reading this update...", 2600); setTimeout(function () { var ackBtn = document.getElementById("ig-ack-trigger-btn"); if (ackBtn && !ackBtn.classList.contains("hidden")) { post({ type: "tw:fx", fx: "star", duration: 2400 }, true); say("Please review & acknowledge!", 4000); } }, 450); }, function () { post({ type: "tw:yaw", yaw: 0 }, true); }); window.SLBPortalAvatar = {
       roam: function () { setMode("roaming", true); },
       dock: function () { setMode("docked", true); },
       say: function (text, ms) { showBubble(text, ms || 2600); },
