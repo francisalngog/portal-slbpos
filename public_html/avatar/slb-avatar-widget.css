@@ -46,8 +46,8 @@
 }
 .slb3d-floater.is-customizing {
   position: relative;
-  width: 100%;
-  height: 100%;
+  width: 168px !important;
+  height: 168px !important;
   border-radius: 16px;
   overflow: hidden;
   z-index: 9965 !important;
