@@ -21,7 +21,7 @@
     var link = document.createElement("link");
     link.id = "slb3d-widget-css";
     link.rel = "stylesheet";
-    link.href = baseDir + "slb-avatar-widget.css?v=3";
+    link.href = baseDir + "slb-avatar-widget.css?v=4";
     document.head.appendChild(link);
   }
 
@@ -75,10 +75,10 @@
         '<button type="button" id="slb3d-dock-btn">Dock</button>' +
         '<button type="button" id="slb3d-style-btn">Style</button>' +
       '</div>';
-    document.body.appendChild(floater);
+    var initialDock = getDockEl(); if (initialDock) { initialDock.innerHTML = ""; floater.classList.add("is-embedded"); floater.style.transform = ""; initialDock.appendChild(floater); } else { document.body.appendChild(floater); }
 
     var iframe = floater.querySelector("#slb3d-iframe");
-    iframe.src = baseDir + "avatar-engine.html?transparent=1&v=3";
+    iframe.src = baseDir + "avatar-engine.html?transparent=1&v=4";
 
     var speechEl = floater.querySelector("#slb3d-speech");
     var hitEl = floater.querySelector("#slb3d-hit");
@@ -188,7 +188,7 @@ function post(msg) {
       syncUserNameFromPage();
     }
 
-    var mode = look.roam ? "roaming" : "docked";
+    var mode = floater.classList.contains("is-embedded") ? "docked" : (look.roam ? "roaming" : "docked");
     var isCustomizing = false;
     var curX = 120, curY = 120;
     var targetX = curX, targetY = curY;
@@ -207,7 +207,7 @@ function post(msg) {
       if (cb) cb.checked = (mode === "roaming");
     }
 
-    function setMode(nextMode, announce) {
+    function setMode(nextMode, announce) { if (floater.classList.contains("is-embedded") && nextMode !== "docked") { nextMode = "docked"; }
       mode = nextMode;
       look.roam = (mode === "roaming");
       saveLook();
@@ -320,7 +320,7 @@ function post(msg) {
         }
       }
 
-      floater.style.transform = "translate3d(" + curX.toFixed(1) + "px," + curY.toFixed(1) + "px,0) scale(" + scale.toFixed(3) + ")";
+      if (floater.classList.contains("is-embedded") || isCustomizing) { floater.style.transform = ""; } else { floater.style.transform = "translate3d(" + curX.toFixed(1) + "px," + curY.toFixed(1) + "px,0) scale(" + scale.toFixed(3) + ")"; }
     }
     requestAnimationFrame(tick);
 
@@ -485,7 +485,7 @@ function post(msg) {
         bindCustomizeButton();
       }, 400);
     });
-    mo.observe(document.body, { childList: true, subtree: false });
+    mo.observe(document.body, { childList: true, characterData: true, subtree: true });
 
     var backdrop = document.createElement("div");
     backdrop.className = "slb3d-modal-backdrop";
@@ -610,11 +610,11 @@ function post(msg) {
       isCustomizing = true;
       renderModal();
       updateModeUI();
-      backdrop.classList.add("open");
+      var slot = backdrop.querySelector("#slb3d-preview-slot"); if (slot && floater.parentElement !== slot) { slot.appendChild(floater); floater.style.transform = ""; } backdrop.classList.add("open");
     }
     function closeCustomizer() {
       isCustomizing = false;
-      backdrop.classList.remove("open");
+      backdrop.classList.remove("open"); var retDock = getDockEl(); if (retDock && floater.classList.contains("is-embedded") && floater.parentElement !== retDock) { retDock.appendChild(floater); floater.style.transform = ""; }
       updateModeUI();
       var hud = document.querySelector(".slb3d-hud");
       if (hud) hud.classList.remove("is-pinned");
