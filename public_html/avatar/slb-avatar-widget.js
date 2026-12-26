@@ -21,7 +21,7 @@
     var link = document.createElement("link");
     link.id = "slb3d-widget-css";
     link.rel = "stylesheet";
-    link.href = baseDir + "slb-avatar-widget.css?v=6";
+    link.href = baseDir + "slb-avatar-widget.css?v=7";
     document.head.appendChild(link);
   }
 
@@ -289,8 +289,8 @@ function post(msg, force) {
           var sr = slot.getBoundingClientRect();
           if (sr.width > 0) {
             targetX = sr.left + sr.width / 2 - STAGE_SIZE / 2;
-            targetY = sr.top + sr.height / 2 - STAGE_SIZE / 2 + 4;
-            scale = Math.min(1.38, Math.max(1.05, Math.min(sr.width, sr.height) / 168));
+            targetY = sr.top + sr.height / 2 - STAGE_SIZE / 2;
+            scale = Math.min(1.18, Math.max(0.85, Math.min(sr.width, sr.height) / STAGE_SIZE));
           }
         }
       } else if (!dragging && document.querySelector("#mood-survey-modal:not(.hidden)")) { var md = document.querySelector("#mood-survey-modal .bc-dialog"); if (md) { var mr = md.getBoundingClientRect(); if (mr.width > 0) { var mx = mr.right + 12; if (mx + STAGE_SIZE > window.innerWidth - 12) mx = mr.left - STAGE_SIZE - 12; targetX = Math.max(12, Math.min(window.innerWidth - STAGE_SIZE - 12, mx)); targetY = Math.max(12, Math.min(window.innerHeight - STAGE_SIZE - 12, mr.top + 24)); scale = 0.88; } } } else if (!dragging && document.querySelector("#infographic-viewer-modal:not(.hidden)")) { var ic = document.getElementById("infographic-card-shell"); if (ic) { var ir2 = ic.getBoundingClientRect(); if (ir2.width > 0) { var ix = ir2.right + 12; if (ix + STAGE_SIZE > window.innerWidth - 12) ix = ir2.left - STAGE_SIZE - 12; targetX = Math.max(12, Math.min(window.innerWidth - STAGE_SIZE - 12, ix)); targetY = Math.max(12, Math.min(window.innerHeight - STAGE_SIZE - 12, ir2.top + 24)); scale = 0.88; } } } else if (mode === "docked" && dock && !dragging) {
