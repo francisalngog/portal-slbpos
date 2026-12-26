@@ -1513,3 +1513,37 @@ body {
 @media (max-width: 640px) {
   .welcome-hero-card { flex-direction: column; text-align: center; }
 }
+
+/* === v11 Modern UI Overhaul === */
+body { background: radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 45%), radial-gradient(circle at 88% 8%, rgba(59, 130, 246, 0.07) 0%, transparent 40%), #f6f8fc; font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif; color: #0f172a; }
+h1, h2, h3, .brand-title, .welcome-header-copy h1, .auth-brand h1 { letter-spacing: -0.025em; }
+.topbar { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(15, 23, 42, 0.08); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }
+.welcome-hero-card { display: flex; align-items: center; gap: 1.75rem; padding: 1.75rem 2rem; border-radius: 24px; background: linear-gradient(135deg, #ffffff 0%, #f8faff 55%, #eef2ff 100%); border: 1px solid rgba(99, 102, 241, 0.14); box-shadow: 0 12px 36px -12px rgba(15, 23, 42, 0.08); }
+#mood-avatar-ring, .mood-avatar-ring { width: 116px; height: 116px; border-radius: 50%; overflow: hidden; border: 3px solid rgba(255, 255, 255, 0.95); box-shadow: 0 10px 28px -8px rgba(79, 70, 229, 0.25), 0 0 0 1px rgba(79, 70, 229, 0.15); background: radial-gradient(circle at 35% 30%, #ffffff 0%, #eef2ff 100%); transition: transform 0.22s ease, box-shadow 0.22s ease; }
+#mood-avatar-ring:hover, .mood-avatar-ring:hover { transform: scale(1.03); box-shadow: 0 14px 32px -8px rgba(79, 70, 229, 0.32), 0 0 0 1px rgba(79, 70, 229, 0.25); }
+.avatar-custom-btn { border-radius: 999px; background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(15, 23, 42, 0.1); color: #334155; padding: 0.32rem 0.85rem; font-size: 0.72rem; font-weight: 600; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease; }
+.avatar-custom-btn:hover { background: #ffffff; border-color: rgba(79, 70, 229, 0.3); color: #4f46e5; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12); }
+.mood-status-pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 0.22rem 0.75rem; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(16, 185, 129, 0.25); background: #ecfdf5; color: #047857; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }
+#open-mood-now-btn { border-radius: 999px; padding: 0.42rem 1.05rem; font-size: 0.8rem; font-weight: 600; background: #ffffff; color: #0f172a; border: 1px solid rgba(15, 23, 42, 0.12); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease; }
+#open-mood-now-btn:hover { border-color: rgba(79, 70, 229, 0.35); color: #4f46e5; transform: translateY(-1px); box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.16); }
+.search-box input { border-radius: 999px; background: rgba(248, 250, 252, 0.9); border: 1px solid rgba(15, 23, 42, 0.09); transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease; }
+.search-box input:focus { background: #ffffff; border-color: rgba(79, 70, 229, 0.5); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12); outline: none; }
+.filter-tabs { gap: 0.5rem; padding: 0.35rem; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(15, 23, 42, 0.06); border-radius: 999px; backdrop-filter: blur(8px); }
+.tab-btn { border-radius: 999px; padding: 0.48rem 1rem; font-weight: 600; font-size: 0.84rem; color: #475569; border: 1px solid transparent; background: transparent; transition: all 0.18s ease; }
+.tab-btn:hover { color: #0f172a; background: rgba(255, 255, 255, 0.85); }
+.tab-btn.active { background: #ffffff; color: #4f46e5; border-color: rgba(79, 70, 229, 0.18); box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(79, 70, 229, 0.08); }
+.apps-grid { gap: 1.4rem; }
+.tool-card { border-radius: 20px; padding: 1.6rem; background: rgba(255, 255, 255, 0.96); border: 1px solid rgba(15, 23, 42, 0.07); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03), 0 10px 24px -16px rgba(15, 23, 42, 0.12); transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease; }
+.tool-card:hover { transform: translateY(-4px); border-color: rgba(79, 70, 229, 0.32); box-shadow: 0 16px 36px -14px rgba(79, 70, 229, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.05); }
+.tool-icon { width: 50px; height: 50px; border-radius: 14px; margin-bottom: 1.1rem; }
+.tool-card h3 { font-size: 1.08rem; letter-spacing: -0.02em; }
+.tool-card p { color: #64748b; line-height: 1.58; }
+.launch-pill { border-radius: 999px; padding: 0.48rem 1rem; font-weight: 600; border: 1px solid rgba(15, 23, 42, 0.1); background: #f8fafc; color: #0f172a; transition: all 0.18s ease; }
+.tool-card:hover .launch-pill { background: #4f46e5; border-color: #4f46e5; color: #ffffff; box-shadow: 0 6px 14px -4px rgba(79, 70, 229, 0.4); }
+#auth-view { background: radial-gradient(circle at 18% 12%, rgba(99, 102, 241, 0.12) 0%, transparent 45%), radial-gradient(circle at 82% 88%, rgba(59, 130, 246, 0.1) 0%, transparent 42%), #f6f8fc; }
+.auth-card { border-radius: 24px; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 24px 56px -18px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.06); }
+.btn-sso { border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.1); background: #ffffff; transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease; }
+.btn-sso:hover { background: #f8faff; border-color: rgba(79, 70, 229, 0.3); transform: translateY(-1px); box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.12); }
+.btn-primary { border-radius: 12px; box-shadow: 0 6px 16px -6px rgba(79, 70, 229, 0.45); transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -6px rgba(79, 70, 229, 0.5); }
+@media (max-width: 640px) { .welcome-hero-card { flex-direction: column; text-align: center; padding: 1.5rem 1.25rem; } }
